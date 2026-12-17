@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新竹縣在地化災防科研使用手冊－成果總覽</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root { --navy:#003566; --sky:#00a0e9; --bg:#f5f9fc; --line:#d6e2ee; --ink:#1f2d3d; --mute:#6b7c8f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Helvetica Neue",Helvetica,Arial,"Microsoft JhengHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; }
+  body.lock { overflow:hidden; }
+  .wrap { max-width:1180px; margin:auto; padding:22px 18px 40px; }
+  .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,#003566 0%,#0b4f86 60%,#0a6aa8 100%); color:#fff; border-radius:24px; padding:26px 34px 30px; }
+  .hero a.back { color:#cfe6f7; text-decoration:none; font-weight:bold; font-size:.92rem; }
+  .hero a.back:hover { text-decoration:underline; }
+  .hero .tag { display:inline-block; margin-top:12px; background:var(--sky); padding:2px 14px; border-radius:14px; font-size:.85rem; font-weight:bold; }
+  .hero h1 { margin:8px 0 4px; font-size:1.9rem; letter-spacing:2px; }
+  .hero .pub { color:#cfe6f7; font-size:.9rem; }
+  .hero .intro { position:relative; z-index:2; max-width:760px; margin-top:14px; background:rgba(255,255,255,.1); border-left:4px solid var(--sky); border-radius:10px; padding:10px 16px; font-size:.93rem; }
+  .hero .intro .pref { color:#cfe6f7; border-color:rgba(255,255,255,.35); background:transparent; }
+  .hero svg { position:absolute; right:-10px; bottom:-10px; width:360px; opacity:.9; z-index:1; }
+  .hero .btns { position:relative; z-index:2; margin-top:16px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 22px; border-radius:26px; font-weight:bold; text-decoration:none; font-size:.95rem; }
+  .btn.light { background:#fff; color:var(--navy); }
+  .btn.dark { background:var(--navy); color:#fff; }
+  .btn:hover { filter:brightness(1.08); }
+  .hint-row { display:flex; align-items:center; gap:10px; color:var(--mute); font-size:.92rem; margin:26px 4px 12px; }
+  .hint-row b { color:var(--navy); font-size:1.15rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)); gap:18px; }
+  .card { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; background:#fff; border-radius:18px; overflow:hidden;
+          border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,53,102,.06); transition:.2s; position:relative; }
+  .card:hover, .card:focus-visible { transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,53,102,.14); border-color:var(--c); }
+  .card:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
+  .card-top { background:var(--c); color:#fff; display:flex; justify-content:space-between; align-items:center; padding:8px 16px; font-size:.82rem; }
+  .chno { font-weight:bold; letter-spacing:1px; }
+  .card-ic { width:52px; height:52px; border-radius:50%; background:#fff; color:var(--c); border:3px solid var(--c); display:flex; align-items:center; justify-content:center;
+             font-size:1.3rem; margin:-18px 0 0 16px; position:relative; }
+  .card h2 { font-size:1.12rem; color:var(--navy); margin:8px 16px 6px; line-height:1.45; }
+  .card-find { margin:4px 16px 0; padding:10px 12px; background:var(--bg); border-radius:12px; flex:1; border-left:4px solid var(--c); }
+  .card-find .lbl { font-size:.78rem; font-weight:bold; color:var(--c); letter-spacing:1px; }
+  .card-find p { margin:4px 0 2px; font-size:.92rem; line-height:1.65; color:var(--ink); }
+  .card-find p b { color:var(--c); font-size:1.05rem; }
+  .card-find .src { font-size:.74rem; color:var(--mute); }
+  .card-go { padding:10px 16px 14px; color:var(--c); font-weight:bold; font-size:.9rem; }
+  .full { margin-top:30px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px 26px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; }
+  .full .fi { width:58px; height:58px; flex:none; border-radius:14px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.6rem; }
+  .full div.t { flex:1; min-width:220px; }
+  .full h3 { margin:0; color:var(--navy); }
+  .full p { margin:2px 0 0; color:var(--mute); font-size:.9rem; }
+  .foot { text-align:center; color:var(--mute); font-size:.8rem; margin-top:22px; }
+  .pref { display:inline-block; margin-left:6px; padding:0 7px; font-size:.72rem; font-weight:normal; color:var(--mute); border:1px solid var(--line); border-radius:9px;
+          line-height:1.5; vertical-align:middle; white-space:nowrap; background:#fff; }
+
+  .overlay { position:fixed; inset:0; background:rgba(8,26,46,.6); display:none; align-items:center; justify-content:center; z-index:100; padding:24px; }
+  .overlay.show { display:flex; animation:fade .2s; }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  .modal { background:#fff; width:min(940px,100%); max-height:calc(100vh - 48px); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(0,0,0,.35); animation:up .25s; }
+  @keyframes up { from { transform:translateY(16px); } to { transform:none; } }
+  .art { display:flex; flex-direction:column; min-height:0; flex:1; }
+  .art[hidden] { display:none; }
+  .m-head { color:#fff; display:flex; gap:14px; align-items:center; padding:16px 64px 16px 22px; flex:none; }
+  .m-ic { width:48px; height:48px; border-radius:50%; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex:none; }
+  .m-sub { font-size:.82rem; opacity:.9; }
+  .m-head h2 { margin:0; font-size:1.35rem; line-height:1.4; }
+  .m-body { overflow-y:auto; padding:6px 26px 20px; flex:1; }
+  .x { position:absolute; top:12px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.22); color:#fff; font-size:1.2rem; cursor:pointer; z-index:3; }
+  .x:hover { background:rgba(255,255,255,.38); }
+  .mwrap { position:relative; display:flex; flex-direction:column; min-height:0; flex:1; }
+  .m-foot { display:flex; justify-content:space-between; gap:10px; padding:10px 18px; border-top:1px solid var(--line); background:var(--bg); flex:none; }
+  .m-foot button { border:1px solid var(--line); background:#fff; color:var(--navy); font-weight:bold; border-radius:20px; padding:7px 16px; cursor:pointer; font-family:inherit; font-size:.9rem; }
+  .m-foot button:hover { border-color:var(--navy); }
+  .m-foot button[disabled] { visibility:hidden; }
+  h3.sec { display:flex; align-items:center; gap:10px; color:var(--navy); font-size:1.12rem; margin:22px 0 8px; }
+  h3.sec span { width:8px; height:22px; border-radius:4px; display:inline-block; }
+  h4.subsec { color:var(--navy); margin:16px 0 4px; font-size:1rem; }
+  h5.sub3 { margin:12px 0 2px; font-size:.95rem; color:var(--mute); }
+  .formula { font-family:Georgia,serif; text-align:center; background:var(--bg); border-radius:10px; padding:8px; margin:8px 0; }
+  .tx { margin:0 0 10px; text-align:justify; }
+  .key { background:var(--bg); border-left:5px solid; border-radius:10px; padding:10px 14px; margin:10px 0 12px; text-align:justify; }
+  .ol { margin:0; padding-left:1.6em; } .ol li { margin-bottom:4px; text-align:justify; }
+  .olref { text-align:right; margin:-4px 0 8px; }
+  .fig { margin:12px 0; text-align:center; }
+  .fig img { max-width:100%; border:1px solid var(--line); border-radius:10px; cursor:zoom-in; background:#fff; }
+  .fig figcaption { font-size:.85rem; color:var(--mute); }
+  .fig .cap { display:block; color:var(--ink); font-size:.92rem; }
+  .fig .hint { margin-left:6px; }
+  .figrow { display:grid; grid-template-columns:1fr 1.4fr; gap:14px; align-items:start; }
+  .tcap { font-weight:bold; color:var(--navy); font-size:.92rem; margin:12px 0 4px; }
+  .twrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.86rem; }
+  th { background:var(--navy); color:#fff; padding:6px 8px; border:1px solid #fff; white-space:nowrap; }
+  td { padding:5px 8px; border:1px solid var(--line); text-align:center; }
+  tbody tr:nth-child(even) { background:var(--bg); }
+  tr.grp td { background:#e3eef7; color:var(--navy); font-weight:bold; text-align:left; }
+  tr.sig td { font-weight:bold; }
+  .tnote { font-size:.8rem; color:var(--mute); margin:4px 0; }
+  .t2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .site { display:grid; grid-template-columns:1fr 1.35fr; gap:14px; align-items:center; border-top:1px dashed var(--line); padding-top:8px; }
+  .site-t b { display:inline-block; color:#fff; border-radius:12px; padding:1px 12px; font-size:.88rem; }
+  .site-t p { margin:6px 0 0; text-align:justify; font-size:.95rem; }
+  .lb { position:fixed; inset:0; background:rgba(0,0,0,.88); display:none; align-items:center; justify-content:center; z-index:200; cursor:zoom-out; }
+  .lb img { max-width:96%; max-height:94vh; background:#fff; border-radius:6px; }
+  @media (max-width:720px) {
+    .m-ic { display:none; } .m-head { padding:14px 60px 14px 16px; } .m-head h2 { font-size:1.15rem; }
+    .hero { padding:20px 20px 26px; } .hero h1 { font-size:1.4rem; } .hero svg { display:none; }
+    .overlay { padding:0; } .modal { max-height:100vh; height:100%; border-radius:0; }
+    .m-body { padding:4px 16px 16px; } .figrow, .t2, .site { grid-template-columns:1fr; }
+  }
+
+/* ===== 圖片燈箱（可縮放） ===== */
+.lbx { position: fixed; inset: 0; z-index: 9999; background: rgba(10,14,20,.97); display: none; user-select: none; -webkit-user-select: none; }
+.lbx.show { display: block; }
+.lbx-stage { position: absolute; inset: 0 0 64px 0; overflow: hidden; touch-action: none; cursor: grab; }
+.lbx-stage.drag { cursor: grabbing; }
+.lbx-stage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none !important; max-height: none !important; background: #fff; border-radius: 4px; box-shadow: 0 6px 30px rgba(0,0,0,.5); will-change: transform; }
+.lbx-bar { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12); padding: 6px 8px; border-radius: 30px; }
+.lbx button { font-family: inherit; border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.16); border-radius: 20px; height: 38px; min-width: 38px; padding: 0 12px; font-size: 1.05rem; font-weight: bold; }
+.lbx button:hover { background: rgba(255,255,255,.3); }
+.lbx-bar .pct { color: #fff; min-width: 56px; text-align: center; font-size: .9rem; }
+.lbx-bar .txt { font-size: .85rem; font-weight: normal; }
+.lbx-x { position: absolute; top: 12px; right: 14px; font-size: 1.3rem !important; }
+.lbx-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 1.6rem !important; height: 56px !important; min-width: 44px !important; }
+.lbx-prev { left: 10px; } .lbx-next { right: 10px; }
+.lbx-cap { position: absolute; top: 14px; left: 16px; right: 70px; color: #fff; font-size: .9rem; text-shadow: 0 1px 3px #000; pointer-events: none; }
+.lbx-tip { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); color: rgba(255,255,255,.7); font-size: .78rem; pointer-events: none; white-space: nowrap; }
+@media (max-width: 640px) { .lbx-bar .txt { display: none; } .lbx-tip { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 360 220" aria-hidden="true">
+      <rect x="150" y="40" width="150" height="180" rx="10" fill="#ffffff" opacity=".14"/>
+      <rect x="120" y="60" width="150" height="180" rx="10" fill="#ffffff" opacity=".22"/>
+      <rect x="92" y="80" width="150" height="170" rx="10" fill="#ffffff" opacity=".95"/>
+      <rect x="92" y="80" width="18" height="170" rx="6" fill="#00a0e9"/>
+      <g fill="#003566" opacity=".75"><rect x="126" y="104" width="92" height="9" rx="4"/><rect x="126" y="122" width="70" height="7" rx="3"/></g>
+      <path d="M126 196 Q150 160 172 178 T218 150" stroke="#00a0e9" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g fill="#e07a3f"><circle cx="150" cy="172" r="5"/><circle cx="196" cy="166" r="5"/></g>
+      <path d="M126 220 L150 200 L172 214 L196 192 L218 206 L218 228 L126 228 Z" fill="#6f9a72"/>
+    </svg>
+    <a class="back" href="../index.html"><i class="fas fa-arrow-left"></i> 返回科研成果</a><br>
+    <span class="tag">在地化科研成果</span>
+    <h1>新竹縣在地化災防科研使用手冊</h1>
+    <div class="pub">國立中央大學災害防治研究中心　｜　科技部「中央與地方防救災情資整合管理研究計畫(新竹縣)」</div>
+    <div class="intro">本手冊是由科技部贊助之「中央與地方防救災情資整合管理研究計畫-新竹縣」所編撰而成，透過與國家災害防救科技中心的合作，針對新竹縣當地的災害特性進行研究，手冊內容涵蓋106年至108年之六項研究，包含地方產業特性與災害潛勢分析、露營地坡地潛勢、觀光景點與空氣污染、近海設施海嘯模擬、空污與十大死因、地震引起的房屋倒塌率等。因篇幅限制，內文僅針對各項科研項目簡單羅列研究目的、研究方法與研究結果，詳細內容可參考新竹縣災害情資網中的「在地化科研成果」（https://eocdss1.ncdr.nat.gov.tw/web/ot/hc）。<span class="pref">p.6</span></div>
+  </header>
+
+  <div class="hint-row"><i class="fas fa-hand-pointer"></i> 點選下方卡片，即可在本頁查看該項科研的研究目的、方法與結果。</div>
+  <main class="grid">
+<button class="card" style="--c:#2a6f97" onclick="openCh(2)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.2</span><span class="yr">107年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-industry"></i></div>
+      <h2>地方產業特性與災害潛勢分析</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「竹北市與新埔鎮的工業用地有較高的比例位於淹水潛勢區域範圍內」</p><span class="src">手冊 p.11</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#4f7d5c" onclick="openCh(3)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.3</span><span class="yr">107年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-campground"></i></div>
+      <h2>露營地坡地潛勢</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「共有<b>280</b>家露營地位於岩屑崩滑潛勢區，佔新竹縣所有露營地的<b>95.9%</b>」</p><span class="src">手冊 p.15</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#8a6d3b" onclick="openCh(4)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.4</span><span class="yr">107年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-smog"></i></div>
+      <h2>觀光景點與空氣污染</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「僅湖口鄉、新豐鄉一帶之景點容易受PM2.5的影響」</p><span class="src">手冊 p.20</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#1d5d8c" onclick="openCh(5)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.5</span><span class="yr">107年與108年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-water"></i></div>
+      <h2>近海設施海嘯模擬</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 研究背景</span><p>「新竹外海面臨台灣海峽，在其對岸直接與泉州及廈門對望，而歷史上在1604年發生泉州地震，地震規模大約為7.7-8.0且引發海嘯」</p><span class="src">手冊 p.22</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#7a4b8c" onclick="openCh(6)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.6</span><span class="yr">108年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-lungs"></i></div>
+      <h2>空污與十大死因</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「高暴露鄉鎮之人口密度較高、惡性腫瘤的死亡率較高、心臟疾病的死亡率較低」</p><span class="src">手冊 p.32</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#a14a3a" onclick="openCh(7)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.7</span><span class="yr">108年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-house-chimney-crack"></i></div>
+      <h2>地震引起的房屋倒塌率</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「若發生75年難得一遇的大地震時將會造成新竹縣新豐鄉、湖口鄉、竹北市、新埔鎮及關西鎮<b>3.18%至4.59%</b>的房屋倒塌率」</p><span class="src">手冊 p.40</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#5d6b2f" onclick="openCh(8)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.8</span><span class="yr">108年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-mountain"></i></div>
+      <h2>茅圃部落崩塌風險</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「新竹縣五峰鄉茅圃部落坡地大規模崩塌風險等級為高」</p><span class="src">手冊 p.51</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+<button class="card" style="--c:#3b5b9a" onclick="openCh(9)" aria-haspopup="dialog">
+      <div class="card-top"><span class="chno">CH.9</span><span class="yr">108年科研成果</span></div>
+      <div class="card-ic"><i class="fas fa-cloud-showers-heavy"></i></div>
+      <h2>北台灣即時預報應用</h2>
+      <div class="card-find"><span class="lbl"><i class="fas fa-bullseye"></i> 重點發現</span><p>「目前成功將雷達回波外延之即時預報系統設置於北臺灣區域」</p><span class="src">手冊 p.64</span></div>
+      <div class="card-go">查看成果 <i class="fas fa-arrow-right"></i></div>
+    </button>
+  </main>
+
+  <section class="full">
+    <div class="fi"><i class="fas fa-book-open"></i></div>
+    <div class="t"><h3>完整手冊</h3><p>新竹縣在地化災防科研使用手冊（共 9 章）。本頁內容摘錄自手冊原文，數據與地名均照錄；灰色小標籤為手冊頁碼。</p></div>
+    <a class="btn dark" href="../pdfs/新竹縣在地化災防科研使用手冊.pdf" target="_blank"><i class="fas fa-file-pdf"></i> 開啟完整手冊 PDF</a>
+  </section>
+  <div class="foot">資料來源：新竹縣在地化災防科研使用手冊　｜　製作：國立中央大學災害防治研究中心</div>
+</div>
+
+<div class="overlay" id="ov" onclick="if(event.target===this)closeCh()">
+  <div class="modal" role="dialog" aria-modal="true" id="md">
+    <div class="mwrap">
+      <button class="x" onclick="closeCh()" aria-label="關閉"><i class="fas fa-xmark"></i></button>
+<article class="art" data-ch="2" hidden>
+      <header class="m-head" style="background:#2a6f97">
+        <div class="m-ic"><i class="fas fa-industry"></i></div>
+        <div><div class="m-sub">CH.2　107年科研成果　｜　手冊 p.7–12</div><h2 id="mt2">地方產業特性與災害潛勢分析</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#2a6f97"></span>研究目的</h3><p class="tx">新竹縣地形主要由平地與山地組成，產業多元，主要可分為農業、工業（含科技業）、商業與休閒觀光產業。新竹縣面臨之主要災害型態大致可由地形所區分，平地之行政區主要可能自然災害為洪旱災；山地之行政區則以坡地災害為主；靠海的區域則可能面臨海嘯的威脅。隨著工業區的發展，工業類型的區域可能受到毒性化學物質等的人為災害。為使災害衝擊降至最低，本研究透過災害潛勢資料，分析地方重點產業災害特性作為防災的重要參考。<span class="pref">p.8</span></p><div class="tcap"><span class="pref">p.8</span></div><div class="twrap"><table><thead><tr><th>鄉鎮市</th><th>產業特色</th><th>主要災害</th><th>次要災害</th><th>其他災害</th></tr></thead><tbody><tr><td>竹北市</td><td>商業、工業</td><td>洪旱災</td><td>毒化物</td><td>海嘯</td></tr><tr><td>竹東鎮</td><td>商業、工業</td><td>洪旱災</td><td>坡災</td><td></td></tr><tr><td>湖口鄉</td><td>工業</td><td>洪旱災</td><td>毒化物</td><td></td></tr><tr><td>寶山鄉</td><td>工業</td><td>坡災</td><td>毒化物</td><td>洪旱災</td></tr><tr><td>峨眉鄉</td><td>農業</td><td>坡災</td><td>洪旱災</td><td></td></tr><tr><td>五峰鄉</td><td>農業</td><td>坡災</td><td>洪旱災</td><td></td></tr><tr><td>新豐鄉</td><td>農業、工業</td><td>洪旱災</td><td></td><td>海嘯</td></tr><tr><td>芎林鄉</td><td>農業、工業</td><td>洪旱災</td><td>坡災</td><td>毒化物</td></tr><tr><td>北埔鄉</td><td>農業、工業</td><td>坡災</td><td>洪旱災</td><td></td></tr><tr><td>新埔鎮</td><td>農業、工業</td><td>洪旱災</td><td>坡災</td><td>毒化物</td></tr><tr><td>關西鎮</td><td>農業、休閒觀光業</td><td>洪旱災</td><td>坡災</td><td></td></tr><tr><td>尖石鄉</td><td>農業、休閒觀光業</td><td>坡災</td><td>洪旱災</td><td></td></tr><tr><td>橫山鄉</td><td>農業、休閒觀光業</td><td>坡災</td><td>洪旱災</td><td></td></tr></tbody></table></div><h3 class="sec"><span style="background:#2a6f97"></span>研究方法</h3><p class="tx">使用新竹縣土地利用調查資料（內政部國土測繪中心，2016）計算出各行政區工業用地與農業用地的總面積，並以山崩與地滑之地質敏感區（經濟部，2015）與經濟部水利署淹水潛勢24H 650mm資料代表坡地潛勢區與淹水潛勢區，作為災害可能影響範圍與工業用地與農業用地，透過地理資訊系統進行空間分析與圖資套疊，計算出坡地潛勢與淹水潛勢各佔工業用地與農業用地面積之百分比。<span class="pref">p.9</span></p><figure class="fig"><img src="img/c2-landuse.jpg" alt="新竹縣工業用地（左）、農業用地（右）套疊坡地潛勢區與淹水潛勢區之部分區域" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">新竹縣工業用地（左）、農業用地（右）套疊坡地潛勢區與淹水潛勢區之部分區域</span><span class="meta">手冊 <span class="pref">p.9</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><h3 class="sec"><span style="background:#2a6f97"></span>研究結果</h3><p class="tx">工業用地：位於坡地災害潛勢區之工業用地以五峰鄉與尖石鄉為首，然而，工業用地並非該鄉之主要產業。除農業為主之橫山鄉，其餘鄉鎮市坡地災害潛勢區佔工業用地之比例皆少於5%，顯示新竹縣各鄉鎮市之工業用地受到坡地災害的可能性都較低。水災潛勢部分，比例前三高為新埔鎮、竹北市與橫山鄉，又因工業為新埔鎮與竹北市主要產業之一，因此水災對於工業可能造成的災害於新埔鎮與竹北市須加強防範。此外，分析結果也顯示，湖口鄉、寶山鄉、新豐鄉等工業重鎮之工業用地處於坡地災害與淹水潛勢的比例皆較低（低於5%）。<span class="pref">p.10</span></p><div class="tcap"><span class="pref">p.10</span></div><div class="twrap"><table><thead><tr><th>鄉鎮市</th><th>工業用地 (km2)</th><th>於坡災潛勢區比例</th><th>於淹水潛勢區比例</th></tr></thead><tbody><tr><td>竹北市</td><td>2.47</td><td>0.01%</td><td>25.56%</td></tr><tr><td>竹東鎮</td><td>0.99</td><td>0.08%</td><td>9.79%</td></tr><tr><td>湖口鄉</td><td>5.44</td><td>0%</td><td>3.16%</td></tr><tr><td>寶山鄉</td><td>0.96</td><td>0.18%</td><td>0.66%</td></tr><tr><td>峨眉鄉</td><td>0.09</td><td>0%</td><td>2.41%</td></tr><tr><td>五峰鄉</td><td>&lt;0.01</td><td>73.98%</td><td>0%</td></tr><tr><td>新豐鄉</td><td>2.06</td><td>0%</td><td>3.46%</td></tr><tr><td>芎林鄉</td><td>0.41</td><td>0%</td><td>5.45%</td></tr><tr><td>北埔鄉</td><td>0.19</td><td>3.57%</td><td>0.76%</td></tr><tr><td>新埔鎮</td><td>1.12</td><td>0.26%</td><td>36.56%</td></tr><tr><td>關西鎮</td><td>0.47</td><td>0.13%</td><td>11.42%</td></tr><tr><td>尖石鄉</td><td>&lt;0.01</td><td>57.73%</td><td>0%</td></tr><tr><td>橫山鄉</td><td>0.21</td><td>8.84%</td><td>13.07%</td></tr></tbody></table></div><p class="tx">農業用地：五峰鄉與尖石鄉之農業用地位於坡地災害潛勢區之比例遠大於其他行政區域，且其主要的產業特色為農業，因此五峰鄉與尖石鄉須著重坡地災害對農產帶來之威脅。位於淹水潛勢區之農業用地僅竹北市的比例較高，雖然竹北市之主要產業特色以商業和工業為主，但仍有部分農業發展，須注意水災造成的危害。<span class="pref">p.11</span></p><div class="tcap"><span class="pref">p.11</span></div><div class="twrap"><table><thead><tr><th>鄉鎮市</th><th>農業用地 (km2)</th><th>於坡災潛勢區比例</th><th>於淹水潛勢區比例</th></tr></thead><tbody><tr><td>竹北市</td><td>21.10</td><td>0.01%</td><td>39.65%</td></tr><tr><td>竹東鎮</td><td>13.50</td><td>2.96%</td><td>8.80%</td></tr><tr><td>湖口鄉</td><td>19.38</td><td>0.06%</td><td>0.66%</td></tr><tr><td>寶山鄉</td><td>12.53</td><td>9.19%</td><td>1.41%</td></tr><tr><td>峨眉鄉</td><td>10.18</td><td>6.56%</td><td>5.91%</td></tr><tr><td>五峰鄉</td><td>6.19</td><td>31.23%</td><td>0%</td></tr><tr><td>新豐鄉</td><td>22.04</td><td>0%</td><td>5.85%</td></tr><tr><td>芎林鄉</td><td>13.67</td><td>1.21%</td><td>9.92%</td></tr><tr><td>北埔鄉</td><td>5.95</td><td>6.17%</td><td>5.25%</td></tr><tr><td>新埔鎮</td><td>21.37</td><td>1.25%</td><td>13.15%</td></tr><tr><td>關西鎮</td><td>20.72</td><td>1.95%</td><td>11.84%</td></tr><tr><td>尖石鄉</td><td>12.08</td><td>36.25%</td><td>0%</td></tr><tr><td>橫山鄉</td><td>13.96</td><td>3.13%</td><td>7.89%</td></tr></tbody></table></div><p class="key" style="border-color:#2a6f97"><i class="fas fa-flag" style="color:#2a6f97"></i> 新竹縣之工業發展相較於全台灣受到坡地與水災威脅程度較小，但仍不可掉以輕心，尤其是竹北市與新埔鎮的工業用地有較高的比例位於淹水潛勢區域範圍內。<span class="pref">p.11</span></p></div>
+    </article>
+<article class="art" data-ch="3" hidden>
+      <header class="m-head" style="background:#4f7d5c">
+        <div class="m-ic"><i class="fas fa-campground"></i></div>
+        <div><div class="m-sub">CH.3　107年科研成果　｜　手冊 p.13–16</div><h2 id="mt3">露營地坡地潛勢</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#4f7d5c"></span>研究目的</h3><p class="tx">新竹縣的地形大多以丘陵、台地及山地為主，除了地形陡峭外，加上近年人為的開發，每當遭遇豪雨事件時，總會引發嚴重的坡地災害。<span class="pref">p.14</span></p><p class="tx">新竹縣尖石鄉與五峰鄉有高達292家露營場，密度為全國之冠，但因法規不明確、無專法進行管理，根據交通部觀光局調查資訊（2018）顯示新竹縣有高達百分之九十以上之露營地為違法設立，還有露營地座落在山坡地保育區、特定水保區、土石流潛勢溪流影響範圍與山崩地滑地質敏感區，而每當梅雨、颱風、豪雨季節來襲時易發生山崩與土石流，若有災情發生，更會對旅客及當地的住民帶來生命財產上的威脅。<span class="pref">p.14</span></p><h3 class="sec"><span style="background:#4f7d5c"></span>研究方法</h3><p class="tx">透過地理資訊系統套疊土石流災害潛勢與岩屑崩滑潛勢進行分析（潛勢資料來源：中央大學李錫堤老師），進一步了解新竹縣的坡地災害特性。<span class="pref">p.14</span></p><h3 class="sec"><span style="background:#4f7d5c"></span>研究結果</h3><p class="key" style="border-color:#4f7d5c"><i class="fas fa-flag" style="color:#4f7d5c"></i> 共有244家露營地位於土石流潛勢區，佔新竹縣所有露營地的83.6%，其中45家位於高潛勢區、47家位於中潛勢區與152家位於低潛勢區。<span class="pref">p.15</span></p><p class="key" style="border-color:#4f7d5c"><i class="fas fa-flag" style="color:#4f7d5c"></i> 共有280家露營地位於岩屑崩滑潛勢區，佔新竹縣所有露營地的95.9%，其中64家位於高潛勢區、202家位於中潛勢區與14家位於低潛勢區。<span class="pref">p.15</span></p><div class="t2"><div><div class="tcap">土石流潛勢 <span class="pref">p.15</span></div><div class="twrap"><table><thead><tr><th>潛勢等級</th><th>露營地受影響數量</th></tr></thead><tbody><tr><td>無</td><td>48</td></tr><tr><td>低</td><td>152</td></tr><tr><td>中</td><td>47</td></tr><tr><td>高</td><td>45</td></tr></tbody></table></div></div><div><div class="tcap">岩屑崩滑潛勢 <span class="pref">p.15</span></div><div class="twrap"><table><thead><tr><th>潛勢等級</th><th>露營地受影響數量</th></tr></thead><tbody><tr><td>無</td><td>12</td></tr><tr><td>低</td><td>14</td></tr><tr><td>中</td><td>202</td></tr><tr><td>高</td><td>64</td></tr></tbody></table></div></div></div><figure class="fig"><img src="img/c3-camp.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.15</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div>
+    </article>
+<article class="art" data-ch="4" hidden>
+      <header class="m-head" style="background:#8a6d3b">
+        <div class="m-ic"><i class="fas fa-smog"></i></div>
+        <div><div class="m-sub">CH.4　107年科研成果　｜　手冊 p.17–20</div><h2 id="mt4">觀光景點與空氣污染</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#8a6d3b"></span>研究目的</h3><p class="tx">空氣污染不僅與大氣環境、生態環境有關，更會對人體健康帶來嚴重的危害，許多研究已進一步指出，這些空氣細懸浮微粒可直接或間接導致慢性呼吸道疾病、心血管疾病、癌症，甚至是失智症的發生（Kioumourtzoglou et al., 2015；世界衛生組織，2018）。依據民國106年11月22日修正災害防救法條文第二條第一款第二目中明確定義，「懸浮微粒物質災害」亦被定義為災害之一。<span class="pref">p.18</span></p><p class="tx">因此，本團隊以超越機率方法分析PM2.5濃度在空間上超標的潛在威脅程度，並套疊各觀光景點，研究新竹縣各旅遊區空氣污染的潛勢等級。<span class="pref">p.18</span></p><figure class="fig"><img src="img/c4-pm.jpg" alt="不同懸浮微粒粒徑分布對人體的影響（資料來源：環保署）" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">不同懸浮微粒粒徑分布對人體的影響（資料來源：環保署）</span><span class="meta">手冊 <span class="pref">p.18</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><h3 class="sec"><span style="background:#8a6d3b"></span>研究方法</h3><p class="tx">PM2.5濃度資料採用環保署測站2017年小時尺度空氣品質資料（僅納入空污較嚴重的春季），並以輻狀基底函數（Radial Basis Function）內插法推估新竹縣區域內網格狀PM2.5濃度值，接著用超越機率方法統計各網格點PM2.5濃度超標的機率（35.4μg/m3），最後套疊新竹縣各觀光景點，分析觀光旅遊區空氣污染的潛勢等級。<span class="pref">p.19</span></p><div class="figrow"><figure class="fig"><img src="img/c4-flow.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.19</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><figure class="fig"><img src="img/c4-map.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.19</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><h3 class="sec"><span style="background:#8a6d3b"></span>研究結果</h3><p class="tx">尖石鄉與五峰鄉區域距離環保署空氣品質測站太遠（距離測站15公里以外之區域），故不列入分析，結果減述如下：<span class="pref">p.19</span></p><ol class="ol" start="1"><li>有九成以上的觀光旅遊區之超標機率小於14%。</li><li>最嚴重之空氣污染潛勢區（超標機率&gt;18%）並無觀光景點。</li></ol><div class="olref"><span class="pref">p.19</span></div><p class="tx">潛勢略高之區域（18%&gt;超標機率&gt;14%）分別有3處與1處：<span class="pref">p.20</span></p><ol class="ol" start="1"><li>超標機率介於16至18%之間者為湖口老街。</li><li>超標機率介於14至16%之間的3處觀光景點分別為新豐鄉的紅樹林生態保護區、新埔鎮的南園清心園林休閒農場與金色天地休閒農場。</li></ol><div class="olref"><span class="pref">p.20</span></div><p class="key" style="border-color:#8a6d3b"><i class="fas fa-flag" style="color:#8a6d3b"></i> 大致來說，新竹縣各觀光旅遊區受PM2.5的污染較不嚴重，僅湖口鄉、新豐鄉一帶之景點容易受PM2.5的影響。<span class="pref">p.20</span></p></div>
+    </article>
+<article class="art" data-ch="5" hidden>
+      <header class="m-head" style="background:#1d5d8c">
+        <div class="m-ic"><i class="fas fa-water"></i></div>
+        <div><div class="m-sub">CH.5　107年與108年科研成果　｜　手冊 p.21–28</div><h2 id="mt5">近海設施海嘯模擬</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#1d5d8c"></span>研究目的</h3><p class="tx">海嘯為大範圍且具有強大衝擊力之洪氾災害，其成因主要為海底地震或海底山崩所引發。新竹外海面臨台灣海峽，在其對岸直接與泉州及廈門對望，而歷史上在1604年發生泉州地震，地震規模大約為7.7-8.0且引發海嘯。該地震主要孕震帶位於內陸，但即便如此，仍有不小之海嘯產生。考慮未來震央位置之不確定性，加以新竹直接面對該事件之斷層，因此對於海嘯之潛在風險必須謹慎考慮。<span class="pref">p.22</span></p><h3 class="sec"><span style="background:#1d5d8c"></span>研究方法</h3><p class="tx">為了解新竹沿海所面臨之潛在海嘯風險與海嘯源，採用海嘯源強度分析法（Impact Intensity Analysis，以下簡稱IIA法）與地震尺度關係式（Source-Scaling Relationship，以下簡稱STR法）進行地毯式搜索與分析，以期全面且系統性地了解海嘯威脅<span class="pref">p.22</span></p><div class="tcap">研究地點 <span class="pref">p.22</span></div><div class="twrap"><table><thead><tr><th>地點</th><th>經度</th><th>緯度</th></tr></thead><tbody><tr><td>鳳山溪及頭前溪</td><td>120.9306</td><td>24.8537</td></tr><tr><td>南寮漁港</td><td>120.9198</td><td>24.8498</td></tr><tr><td>蚵殼漁港</td><td>120.9784</td><td>24.9444</td></tr><tr><td>披頭漁港</td><td>120.9689</td><td>24.9306</td></tr><tr><td>新豐紅毛港</td><td>120.9617</td><td>24.9118</td></tr><tr><td>鳳坑漁港</td><td>120.9581</td><td>24.9089</td></tr><tr><td>新月沙灣</td><td>120.94284</td><td>24.866992</td></tr></tbody></table></div><p class="tx">IIA法：建立在線性假設下，海嘯波的傳遞僅與水深有關，且海嘯波的傳遞具有雙向性，在運算時會將計算範圍離散成數個均一尺寸之海嘯源，以解析潛在地質特色，並使用COMCOT模式（Cornell Multi-grid Coupled Tsunami Model）計算每個海嘯源傳遞情形，求解線性淺水波方程式，之後擷取每個海嘯源傳遞至研究地點之最大波高值，藉此量化對研究地點最具衝擊性之海嘯源（吳祚任等人，2015）。本研究所使用之網格解析度與地形解析度分別為0.5與1弧分、單元海嘯之半徑為10公里，並假設單元海嘯源之波高為1公尺。<span class="pref">p.23</span></p><p class="tx">STR法：以IIA法為基礎，在製成IIA分布圖後以地震尺度關係式對照出等價之地震矩規模（吳函，2017; Yen &amp; Ma, 2011）。透過STR，可以快速的評定各個研究地點之海嘯威脅程度，除了可以排除無風險或低風險之區域外，更可以精確掌握海嘯源之敏感區域。<span class="pref">p.23</span></p><h3 class="sec"><span style="background:#1d5d8c"></span>研究結果</h3><div class="site"><div class="site-t"><b style="background:#1d5d8c">鳳山溪與頭前溪</b><p>鳳山溪與頭前溪：須注意近源海嘯以及來自福建沿海一帶的海嘯源，出海口80公里範圍內若發生地震矩規模大於6.2的地震或有1公尺之海嘯源發生皆會對研究地點造成較大的衝擊，甚至在140至200公里範圍內發生地震矩規模大於6.5的地震或發生1公尺的海嘯源都對研究地點具有一定程度的影響力。<span class="pref">p.24</span></p></div><figure class="fig"><img src="img/c5-1.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.24</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">南寮漁港</b><p>南寮漁港：易受近源海嘯的影響，周圍約20至40公里若發生地震矩規模大於6.2的地震或有1公尺的海嘯源發生皆會對研究地點造成較大的衝擊。<span class="pref">p.24</span></p></div><figure class="fig"><img src="img/c5-2.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.24</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">蚵殼漁港</b><p>蚵殼漁港：易受近源海嘯的影響，出海口40公里範圍內若發生地震矩規模大於6.6的地震或有1公尺之海嘯源發生皆會對研究地點造成較大的衝擊。<span class="pref">p.25</span></p></div><figure class="fig"><img src="img/c5-3.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.25</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">披頭漁港</b><p>披頭漁港：須注意近源海嘯，出海口20公里範圍內若發生地震矩規模大於6.3的地震或有1公尺之海嘯源發生會對研究地點造成較大的衝擊。<span class="pref">p.26</span></p></div><figure class="fig"><img src="img/c5-4.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.26</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">新豐紅毛港</b><p>新豐紅毛港：出海口40至60公里範圍內若發生地震矩規模大於6.3的地震或有1公尺之海嘯源發生會對研究地點造成較大的衝擊。<span class="pref">p.26</span></p></div><figure class="fig"><img src="img/c5-5.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.26</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">鳳坑漁港</b><p>鳳坑漁港：出海口40至60公里範圍內若發生地震矩規模大於6.2的地震或有1公尺之海嘯源發生會對研究地點造成較大的衝擊。<span class="pref">p.27</span></p></div><figure class="fig"><img src="img/c5-6.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.27</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div><div class="site"><div class="site-t"><b style="background:#1d5d8c">新月沙灣</b><p>新月沙灣：須注意近源海嘯，出海口20至40公里範圍內若發生地震矩規模大於6.3的地震或有1公尺之海嘯源發生會對研究地點造成較大的衝擊。<span class="pref">p.28</span></p></div><figure class="fig"><img src="img/c5-7.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.28</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure></div></div>
+    </article>
+<article class="art" data-ch="6" hidden>
+      <header class="m-head" style="background:#7a4b8c">
+        <div class="m-ic"><i class="fas fa-lungs"></i></div>
+        <div><div class="m-sub">CH.6　108年科研成果　｜　手冊 p.29–35</div><h2 id="mt6">空污與十大死因</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#7a4b8c"></span>研究目的</h3><p class="tx">2017年我國《災害防救法》修正案已將空氣懸浮微粒污染納入災害項目，更有多篇流行病學研究指出空氣污染物中的細懸浮微粒與疾病間的關聯性，但多數的研究僅針對特定族群進行分析。本研究特地以宏觀的角度，以全國鄉鎮作為單位探討全臺各鄉鎮2010至2017年總共八年的PM2.5濃度資料與十大死因（下表）之標準化死亡率之非線性關係。<span class="pref">p.30</span></p><div class="tcap"><span class="pref">p.30</span></div><div class="twrap"><table><thead><tr><th>排名</th><th>不分性死因排名</th><th>男性死因排名</th><th>女性死因排名</th></tr></thead><tbody><tr><td>1</td><td>惡性腫瘤（癌症）</td><td>惡性腫瘤（癌症）</td><td>惡性腫瘤（癌症）</td></tr><tr><td>2</td><td>心臟疾病（高血壓性疾病除外）</td><td>心臟疾病（高血壓性疾病除外）</td><td>心臟疾病（高血壓性疾病除外）</td></tr><tr><td>3</td><td>肺炎</td><td>肺炎</td><td>肺炎</td></tr><tr><td>4</td><td>腦血管疾病</td><td>腦血管疾病</td><td>糖尿病</td></tr><tr><td>5</td><td>糖尿病</td><td>糖尿病</td><td>腦血管疾病</td></tr><tr><td>6</td><td>事故傷害</td><td>事故傷害</td><td>高血壓性疾病</td></tr><tr><td>7</td><td>慢性下呼吸道疾病</td><td>慢性下呼吸道疾病</td><td>腎炎、腎病症候群及腎病變</td></tr><tr><td>8</td><td>高血壓性疾病</td><td>慢性肝病及肝硬化</td><td>事故傷害</td></tr><tr><td>9</td><td>腎炎、腎病症候群及腎病變</td><td>高血壓性疾病</td><td>慢性下呼吸道疾病</td></tr><tr><td>10</td><td>慢性肝病及肝硬化</td><td>腎炎、腎病症候群及腎病變</td><td>敗血症</td></tr></tbody></table></div><h3 class="sec"><span style="background:#7a4b8c"></span>研究方法</h3><p class="tx">資料來源：PM2.5濃度資料以環保署全臺各測站小時尺度空氣品質測站資料為依據，利用輻狀基底函數（Radial Basis Function）將監測站觀測資料內插至全臺，再計算鄉鎮別八年平均PM2.5濃度。標準化死亡率資料取自鄧詠竹等人（2016）所設計的臺灣標準化死亡率地圖。人口密度及性別比例資料則是取自中華民國內政部戶政司全球資訊網。<span class="pref">p.31</span></p><p class="tx">統計分析：以全國鄉鎮作為單位，使用廣義可增式模型（Generalized Additive Model, GAM）探討全臺各鄉鎮2010至2017年總共八年的PM2.5濃度資料與十大死因之標準化死亡率之非線性關係（Hastie &amp; Tibshirani, 1990），並在模型中調整對疾病別死亡率具有重要影響性的鄉鎮社經條件（以人口密度代替）與性別比例（邱淑媞與麥可馬穆，2017）。<span class="pref">p.31</span></p><h3 class="sec"><span style="background:#7a4b8c"></span>研究結果</h3><p class="tx">左圖呈現的是全臺各鄉鎮2010-2018年共八年的PM2.5平均濃度分布，從分布圖中可以看出中南部的平均濃度最高，北部次之，東部平均濃度最低。<span class="pref">p.32</span></p><figure class="fig"><img src="img/c6-map.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.32</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">依照平均濃度高低將全臺鄉鎮分組，比較高濃度與低濃度鄉鎮之人口密度、性別比與十大死因死亡率，結果顯示高暴露鄉鎮之人口密度較高、惡性腫瘤的死亡率較高、心臟疾病的死亡率較低（表格請參照下頁）。<span class="pref">p.32</span></p><div class="tcap"><span class="pref">p.33</span></div><div class="twrap"><table><thead><tr><th>變項</th><th>低暴露鄉鎮a N=233 平均值（標準差）</th><th>高暴露鄉鎮 N=116 平均值（標準差）</th><th>P</th></tr></thead><tbody><tr class="sig"><td>log（人口密度）b*</td><td>6.3 (2.1)</td><td>6.9 (1.4)</td><td>0.01</td></tr><tr><td>性別比b</td><td>107.8 (8.7)</td><td>106.9 (6.3)</td><td>0.24 c</td></tr><tr class="grp"><td colspan="4">2017年疾病別標準化死亡率（人/每十萬人）</td></tr><tr class="sig"><td>惡性腫瘤*</td><td>134.5 (38.5)</td><td>142.3 (22.2)</td><td>&lt;.0001</td></tr><tr class="sig"><td>心臟疾病*</td><td>59.8 (30.1)</td><td>50.9 (15.4)</td><td>0.03</td></tr><tr><td>肺炎</td><td>28.5 (14.2)</td><td>29.4 (8.9)</td><td>0.07</td></tr><tr><td>腦血管疾病</td><td>34.2 (19.5)</td><td>29.6 (8.9)</td><td>0.22</td></tr><tr><td>糖尿病</td><td>29.9 (16.5)</td><td>26.9 (9.2)</td><td>0.37</td></tr><tr><td>慢性下呼吸道疾病</td><td>16.5 (12.9)</td><td>15.4 (7.4)</td><td>0.44</td></tr><tr><td>高血壓性疾病</td><td>16.8 (23.5)</td><td>14.9 (6.2)</td><td>0.80</td></tr><tr><td>腎臟疾病</td><td>14.1 (7.7)</td><td>13.8 (5.5)</td><td>0.53</td></tr><tr><td>慢性肝病及肝硬化</td><td>26.0 (32.2)</td><td>18.1 (9.1)</td><td>0.46</td></tr><tr><td>敗血症</td><td>11.3 (9.2)</td><td>9.0 (4.7)</td><td>0.10</td></tr></tbody></table></div><p class="tnote">扣除離島地區共有349個鄉鎮納入分析，再將這些鄉鎮八年PM2.5平均暴露濃度由低到高排序後，依照三分位數將鄉鎮分成三組，暴露濃度較低者為低暴露鄉鎮（≤ 30.87μg/m3）、暴露濃度較高者為高暴露鄉鎮。</p><p class="tnote">人口密度與性別比採用2010年底資料。</p><p class="tnote">資料呈常態分布，使用t test分析；其餘變項因不呈常態，使用曼恩-惠尼U檢定分析。</p><p class="tnote">粗體數字表示結果呈顯著（P &lt; 0.05）。</p><figure class="fig"><img src="img/c6-gam.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.34</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="key" style="border-color:#7a4b8c"><i class="fas fa-flag" style="color:#7a4b8c"></i> 研究發現PM2.5濃度與惡性腫瘤、心臟疾病、腦血管疾病、糖尿病、腎臟疾病以及敗血症之標準化死亡率存在非線性的關係，尤其在平均低濃度的暴露下，可能由於受到醫療環境條件的影響下，多數呈現遞減的關係，即極低濃度的鄉鎮多位於偏鄉或山區的影響。<span class="pref">p.35</span></p></div>
+    </article>
+<article class="art" data-ch="7" hidden>
+      <header class="m-head" style="background:#a14a3a">
+        <div class="m-ic"><i class="fas fa-house-chimney-crack"></i></div>
+        <div><div class="m-sub">CH.7　108年科研成果　｜　手冊 p.36–41</div><h2 id="mt7">地震引起的房屋倒塌率</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#a14a3a"></span>研究目的</h3><p class="tx">大地震多由於活動斷層發生錯動所引致，因此位於斷層帶附近的結構物容易遭受地震損毀，而導致人員傷亡及經濟損失，像是在民國1935年發生的新竹-台中地震造成新竹州及台中州多人死亡、輕重傷，房屋全倒塌、半倒塌數量更多達萬戶。若工程師們能更準確的掌握相關參數之設定，將有效提升工程品質與安全。<span class="pref">p.37</span></p><h3 class="sec"><span style="background:#a14a3a"></span>研究方法</h3><ol class="ol" start="1"><li>依據王郁如等人（2016）的研究得知臺灣37條孕震斷層構造之斷層機制、最大地震矩規模以及回歸週期。</li><li>將步驟1之參數及各斷層與371鄉鎮區的最近距離代入計算最大地表速度（Peak Ground Velocity, PGV）的地動衰減公式（Danciu &amp; Tselentis, 2007）得到PGV平均值。</li></ol><div class="olref"><span class="pref">p.37</span></div><ol class="ol" start="3"><li>將步驟2算出之PGV值代入房屋倒塌率（Household collapse rate, Ct）迴歸公式推算出房屋倒塌率（Wu, Teng, Shin, &amp; Hsiao, 2003），此時所得之Ct值會較大，實際用於災情評估會導致結果過於保守。</li><li>使用蒙地卡羅方法（Monte Carlo Simulation, MCS）加入地震發生時間的不確定性、PGV計算公式中的誤差值和Ct經驗公式之誤差值，進行一萬次的模擬，以估算出新竹縣未來25年、50年、75年及100年的房屋倒塌率（Tobutt, 1982; Wang, Lin, Taheri, &amp; Chan, 2012）。</li></ol><div class="olref"><span class="pref">p.38</span></div><figure class="fig"><img src="img/c7-flow.jpg" alt="加入蒙地卡羅方法後的研究流程" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">加入蒙地卡羅方法後的研究流程</span><span class="meta">手冊 <span class="pref">p.38</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><h3 class="sec"><span style="background:#a14a3a"></span>研究結果</h3><figure class="fig"><img src="img/c7-maps.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.39</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="key" style="border-color:#a14a3a"><i class="fas fa-flag" style="color:#a14a3a"></i> 雖然在50年內新竹縣各鄉鎮因地震造成的房屋倒塌率並不高，但若發生75年難得一遇的大地震時將會造成新竹縣新豐鄉、湖口鄉、竹北市、新埔鎮及關西鎮3.18%至4.59%的房屋倒塌率。若發生100年難得一遇的大地震時將會造成新竹縣新豐鄉、湖口鄉、竹北市、關西鎮、芎林鄉、寶山鄉與峨眉鄉3.18%至4.59%的房屋倒塌率、新竹縣新埔鎮會有4.59%至6%的房屋倒塌率。<span class="pref">p.40</span></p><p class="tx">下表為新竹縣因地震造成的房屋倒塌率統整表（戶數資料取自107年12月人口統計報表）。<span class="pref">p.40</span></p><div class="tcap"><span class="pref">p.40</span></div><div class="twrap"><table><thead><tr><th>鄉鎮別</th><th>戶數</th><th>25年</th><th>50年</th><th>75年</th><th>100年</th></tr></thead><tbody><tr><td>峨眉鄉</td><td>2086</td><td>0.931888</td><td>1.8145</td><td>2.651001</td><td>3.44434</td></tr><tr><td>竹東鎮</td><td>34116</td><td>0.821971</td><td>1.598159</td><td>2.331931</td><td>3.026347</td></tr><tr><td>新埔鎮</td><td>10777</td><td>1.260739</td><td>2.446289</td><td>3.562625</td><td>4.615169</td></tr><tr><td>關西鎮</td><td>9408</td><td>1.157363</td><td>2.243406</td><td>3.263813</td><td>4.223774</td></tr><tr><td>湖口鄉</td><td>27032</td><td>1.240779</td><td>2.405083</td><td>3.499284</td><td>4.529135</td></tr><tr><td>芎林鄉</td><td>6619</td><td>0.983785</td><td>1.911187</td><td>2.786478</td><td>3.613559</td></tr><tr><td>橫山鄉</td><td>4438</td><td>0.699532</td><td>1.357937</td><td>1.978275</td><td>2.563324</td></tr><tr><td>北埔鄉</td><td>3141</td><td>0.764154</td><td>1.48655</td><td>2.170029</td><td>2.817163</td></tr><tr><td>寶山鄉</td><td>5690</td><td>0.959639</td><td>1.867703</td><td>2.727797</td><td>3.543188</td></tr><tr><td>尖石鄉</td><td>2895</td><td>0.400263</td><td>0.773025</td><td>1.120526</td><td>1.444804</td></tr><tr><td>五峰鄉</td><td>1775</td><td>0.643631</td><td>1.246763</td><td>1.812322</td><td>2.343007</td></tr><tr><td>竹北市</td><td>68474</td><td>1.202399</td><td>2.333351</td><td>3.3985</td><td>4.403017</td></tr><tr><td>新豐鄉</td><td>18820</td><td>1.152364</td><td>2.23149</td><td>3.243443</td><td>4.193696</td></tr><tr><td>影響人口數（以一戶3人計算）</td><td></td><td>6,355</td><td>12,330</td><td>17,957</td><td>23,263</td></tr></tbody></table></div></div>
+    </article>
+<article class="art" data-ch="8" hidden>
+      <header class="m-head" style="background:#5d6b2f">
+        <div class="m-ic"><i class="fas fa-mountain"></i></div>
+        <div><div class="m-sub">CH.8　108年科研成果　｜　手冊 p.42–52</div><h2 id="mt8">茅圃部落崩塌風險</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#5d6b2f"></span>研究目的</h3><p class="tx">本研究延續中華民國內政部消防署全球資訊網之108年度盤點易成孤島地區暨防救災整備情形資料，選定受坡地災害潛勢(包含岩屑崩滑、岩體滑動、土石流及落石)影響最嚴重之新竹縣五峰鄉之茅圃部落為本次研究對象。由於茅圃部落地處內陸，僅有唯一聯外道路縣道122號，若發生聚落崩塌，導致交通阻斷等災害發生時，只能仰賴空投物資生存。本研究根據林務局圈繪之大規模崩塌潛勢區，進行聚落坡地大規模崩塌風險分析，透過分析之結果提供相關單位研擬工程或非工程策略，以達到防災及減災之目標。<span class="pref">p.43</span></p><h3 class="sec"><span style="background:#5d6b2f"></span>研究方法與結果</h3><p class="tx">本研究方法及架構參考潘以文等人於2019年發表之大規模崩塌潛勢區之初期風險評估、方法與案例，透過其所定義之易發性(包含潛勢及活動性評估)、危害度及脆弱度，綜合分析聚落坡地大規模崩塌風險等級，藉以評估該潛勢區發生大規模崩塌的容易程度，如下圖所示。<span class="pref">p.44</span></p><figure class="fig"><img src="img/c8-frame.jpg" alt="聚落坡地大規模崩塌風險分析研究架構圖／聚落坡地大規模崩塌風險分析計算公式" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">聚落坡地大規模崩塌風險分析研究架構圖／聚落坡地大規模崩塌風險分析計算公式</span><span class="meta">手冊 <span class="pref">p.44</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">由於初步的風險評估旨在追求快速評估該潛勢區的崩塌風險，故更適合以定性之方式呈現，初步比較相對差異並進行排序，將風險分級化，利於提供相關單位進行後續的風險管理。以下針對研究中所使用的參數進行描述：<span class="pref">p.45</span></p><h4 class="subsec">一、易發性評估</h4><p class="tx">發生崩塌破壞機率的高低，考慮潛勢與活動性<span class="pref">p.45</span></p><h5 class="sub3">潛勢評估</h5><p class="tx">本研究依照102年國有林深層崩塌致災潛勢調查評估-南部重點流域之成果報告書所提之分級標準，評估坡地單元之坡度、河道距離、岩性、順向坡及構造距離等因子可得下表。<span class="pref">p.45</span></p><div class="tcap">新竹縣五峰鄉茅圃部落坡地崩塌潛勢等級列表 <span class="pref">p.45</span></div><div class="twrap"><table><thead><tr><th>坡度 屬性</th><th>分數</th><th>河道距離 屬性</th><th>分數</th><th>岩性 屬性</th><th>分數</th><th>順向坡 屬性</th><th>分數</th><th>構造線距離 屬性</th><th>分數</th><th>總分</th><th>潛勢等級</th></tr></thead><tbody><tr><td>31.4°</td><td>1</td><td>有</td><td>3</td><td>砂頁岩互層</td><td>2</td><td>有</td><td>2</td><td>有</td><td>2</td><td>10</td><td>高</td></tr></tbody></table></div><h5 class="sub3">活動性評估</h5><p class="tx">本研究參考2017年「林務局國有林大規模崩塌潛勢區減災策略研擬及安全監測成果報告」之彙整表格，針對順向滑動及崩積層破壞此二類台灣常見之一次式大規模崩塌之指標因子進行評分。<span class="pref">p.46</span></p><p class="tx">相關新竹縣五峰鄉茅圃部落之崩塌活動性分析成果如下表所示。<span class="pref">p.46</span></p><div class="tcap">新竹縣五峰鄉茅圃部落坡地順向滑動指標因子評分表 <span class="pref">p.46</span></div><div class="twrap"><table><thead><tr><th>崩崖活動性 屬性</th><th>分數</th><th>坡趾活動性 屬性</th><th>分數</th><th>岩層位態與坡向坡度之關係 屬性</th><th>分數</th><th>總分</th><th>活動性等級</th></tr></thead><tbody><tr><td>崩崖範圍稍微擴大</td><td>2</td><td>河道/蝕溝有下切或側刷潛能，但變化不大</td><td>2</td><td>航照判釋顯示岩層層面可能會出露，且具有順向滑動潛能</td><td>2</td><td>6</td><td>中</td></tr></tbody></table></div><div class="tcap">新竹縣五峰鄉茅圃部落坡地崩積層破壞指標因子評分表 <span class="pref">p.46</span></div><div class="twrap"><table><thead><tr><th>崩崖活動性 屬性</th><th>分數</th><th>蝕溝活動性 屬性</th><th>分數</th><th>地表特徵 屬性</th><th>分數</th><th>總分</th><th>活動性等級</th></tr></thead><tbody><tr><td>崩崖明顯後退或範圍擴大、崩崖數量增加</td><td>3</td><td>航照判釋蝕溝有下切、上溯潛能，或尚未下切至不整合面</td><td>2</td><td>樹木傾斜、植被零星</td><td>2</td><td>7</td><td>中</td></tr></tbody></table></div><div class="tcap">新竹縣五峰鄉茅圃部落坡地活動性等級列表 <span class="pref">p.46</span></div><div class="twrap"><table><thead><tr><th>順向滑動活動性等級</th><th>崩積層破壞活動性等級</th><th>活動性等級</th></tr></thead><tbody><tr><td>中</td><td>中</td><td>中</td></tr></tbody></table></div><h5 class="sub3">易發性綜合評估</h5><p class="tx">結合上述崩塌潛勢等級及活動性等級評估結果，相關新竹縣五峰鄉茅圃部落之崩塌易發性等級分析成果如下表所示。<span class="pref">p.47</span></p><div class="tcap">崩塌潛勢及活動性等級綜合評估表 <span class="pref">p.47</span></div><div class="twrap"><table><thead><tr><th>活動性評估＼潛勢評估</th><th>高</th><th>中</th><th>低</th></tr></thead><tbody><tr><td>高</td><td>極高</td><td>高</td><td>中</td></tr><tr><td>中</td><td>高</td><td>中</td><td>低</td></tr><tr><td>低</td><td>中</td><td>低</td><td>極低</td></tr></tbody></table></div><p class="tnote">(資料來源: 2017年林務局國有林大規模崩塌潛勢區減災策略研擬及安全監測)</p><div class="tcap">崩塌易發性等級分數表 <span class="pref">p.47</span></div><div class="twrap"><table><thead><tr><th>易發性等級</th><th>極高</th><th>高</th><th>中</th><th>低</th><th>極低</th></tr></thead><tbody><tr><td>等級分數</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></tbody></table></div><p class="tnote">(資料來源: 潘以文等人(2019)大規模崩塌潛勢區之初期風險評估、方法與案例)</p><div class="tcap">新竹縣五峰鄉茅圃部落坡地崩塌易發性等級分數表 <span class="pref">p.47</span></div><div class="twrap"><table><thead><tr><th>潛勢等級</th><th>活動性等級</th><th>易發性等級</th><th>易發性等級分數</th></tr></thead><tbody><tr><td>高</td><td>中</td><td>高</td><td>4</td></tr></tbody></table></div><h4 class="subsec">二、危害度評估</h4><p class="tx">在瞭解坡地發生大規模崩塌之破壞機率(即易發性)後，需進行危害度評估，分析受崩塌影響的曝險規模，即崩塌所造成的破壞規模。<span class="pref">p.48</span></p><p class="tx">相關新竹縣五峰鄉茅圃部落之崩塌危害度分析成果如下表所示。<span class="pref">p.48</span></p><div class="tcap">新竹縣五峰鄉茅圃部落坡地危害度等級評分表 <span class="pref">p.48</span></div><div class="twrap"><table><thead><tr><th>住戶 屬性</th><th>分數</th><th>交通 屬性</th><th>分數</th><th>重要設施 屬性</th><th>分數</th><th>總分</th><th>危害度等級</th></tr></thead><tbody><tr><td>住戶20到49戶</td><td>25</td><td>主要聯外道路</td><td>4</td><td>茅圃派出所</td><td>16</td><td>45</td><td>高</td></tr></tbody></table></div><h4 class="subsec">三、脆弱度評估</h4><p class="tx">為考量曝險對象的受害程度，評估崩塌堆積區與曝險對象的相對位置，距離越近受害程度越大，脆弱度級分越高，同時考慮曝險對象的屬性權重，最後依脆弱度指標評估脆弱度。<span class="pref">p.49</span></p><p class="tx">相關新竹縣五峰鄉茅圃部落之崩塌地脆弱度分析成果如下表所示。<span class="pref">p.49</span></p><div class="tcap">新竹縣五峰鄉茅圃部落崩塌地脆弱度等級評分表 <span class="pref">p.49</span></div><div class="twrap"><table><thead><tr><th>總戶數</th><th>住戶EAR脆弱度級分 高(3)</th><th>中(2)</th><th>低(1)</th><th>住戶脆弱度總分</th><th>重要設施或蓄水區</th><th>設施EAR脆弱度級分 高(3)</th><th>中(2)</th><th>低(1)</th><th>重要設施脆弱度總分</th><th>權重總和</th><th>脆弱度總分</th><th>脆弱度指標</th><th>脆弱度等級</th></tr></thead><tbody><tr><td>35</td><td>35</td><td>0</td><td>0</td><td>105</td><td>茅圃派出所</td><td>1</td><td>0</td><td>0</td><td>45</td><td>50</td><td>150</td><td>3.0</td><td>極高</td></tr></tbody></table></div><p class="tnote">EAR脆弱度級分：每戶權重 WR=1；重要設施權重 WF=15</p><p class="tnote">(資料來源: 潘以文等人(2019)大規模崩塌潛勢區之初期風險評估、方法與案例)</p><h4 class="subsec">四、風險評估</h4><p class="tx">透過風險指標，係指風險分數與滿分之比值，將前述之聚落坡地崩塌易發性、危害度級脆弱度依照風險指標之運算公式，參考潘以文等人(2019)大規模崩塌潛勢區之初期風險評估、方法案例中所列之風險等級分級表，相關分析結果如下表所示。<span class="pref">p.50</span></p><div class="formula">風險分數(RS) = P * H * V<br>風險指標(RI) = (P * H * V) / RSmax = RS/RSmax<span class="pref">p.50</span></div><div class="tcap">風險等級分級表 <span class="pref">p.50</span></div><div class="twrap"><table><thead><tr><th>風險指標(RI)</th><th>1.00≧RI&gt;0.80</th><th>0.80≧RI&gt;0.60</th><th>0.60≧RI&gt;0.40</th><th>0.40≧RI&gt;0.20</th><th>RI&lt;0.20</th></tr></thead><tbody><tr><td>風險等級(R)</td><td>極高</td><td>高</td><td>中</td><td>低</td><td>極低</td></tr></tbody></table></div><p class="tnote">(資料來源: 潘以文等人(2019)大規模崩塌潛勢區之初期風險評估、方法與案例)</p><div class="tcap">新竹縣五峰鄉茅圃部落崩塌地風險指標與風險等級列表 <span class="pref">p.50</span></div><div class="twrap"><table><thead><tr><th>易發性(P)</th><th>危害度(H)</th><th>脆弱度(V)</th><th>風險分數(RS)</th><th>風險指標(RI)</th><th>風險等級(R)</th></tr></thead><tbody><tr><td>4</td><td>4</td><td>5</td><td>80</td><td>0.64</td><td>高</td></tr></tbody></table></div><h3 class="sec"><span style="background:#5d6b2f"></span>結論與建議</h3><p class="key" style="border-color:#5d6b2f"><i class="fas fa-flag" style="color:#5d6b2f"></i> 本學研機構分析之新竹縣五峰鄉茅圃部落坡地大規模崩塌風險等級為高，未來可能有極高之風險再發生崩塌災害，須嚴加戒備。建議相關單位除了需針對分析之結果研擬相關硬體防災措施，如增設替代道路或橋梁、聚落坡面之工程維護，也要防患於未然，針對軟體減災部分，加強辦理預防性災害防救避難疏散之相關訓練，提升當地聚落居民之災害識覺，提高遭遇災害時之應變能力，以及設置災害緊急收容場所、物資空投點，準備充足之避難物資、緊急通訊等，達到防災與減災雙管齊下，兼顧軟硬體，發揮更大的防災效果。<span class="pref">p.51</span></p></div>
+    </article>
+<article class="art" data-ch="9" hidden>
+      <header class="m-head" style="background:#3b5b9a">
+        <div class="m-ic"><i class="fas fa-cloud-showers-heavy"></i></div>
+        <div><div class="m-sub">CH.9　108年科研成果　｜　手冊 p.53–65</div><h2 id="mt9">北台灣即時預報應用</h2></div>
+      </header>
+      <div class="m-body"><h3 class="sec"><span style="background:#3b5b9a"></span>研究目的</h3><p class="tx">氣候變遷之大環境的變化下，近年來極端降雨事件發生的頻率有提高且強度加劇的趨勢呈現(Chu et al. 2014)。主要導致災害之天氣包括:伴隨降雨的鋒面系統、梅雨鋒面、西南氣流、颱風以及午後熱對流等。這些天氣現象所產生之對流性降水在時空尺度上具有變化迅速之特性，可能在極短時間內、局部地區造成嚴重的災害。因此，如何在極短的時間之內，提供即時的天氣預報(nowcasting)訊息，在台灣越來越受到重視。<span class="pref">p.54</span></p><h3 class="sec"><span style="background:#3b5b9a"></span>研究方法與結果</h3><p class="tx">本研究採用加拿大麥基爾大學(McGill University)雷達觀測實驗室(JS Marshall Radar Observatory)所研發之即時天氣預報系統(簡稱MAPLE)，並成功將此系統應用於臺灣地區(潘俊瑋等2018，Chung and Yao 2020)。此系統採用Laroche and Zawadzki (1994, 1995) 使用之變分回波追蹤技術(Variational Echo Tracking technique, VET)，由雷達觀測之降水回波來估計天氣系統之氣流運動場(motion field)，進而利用semi-Largrangian backward scheme 的方式平流回波，達到外延推估天氣系統下一刻可能所在位置，進行預報。<span class="pref">p.55</span></p><p class="tx">除上述外延系統之外，本研究嘗試結合中央大學氣象雷達實驗室廖宇慶教授所發展之都卜勒風場反演系統WISSDOM，目的在得到較為精確之環流場資料。WISSDOM系統所提供之風場空間解析度為1公里，使用此系統可以得到每10分鐘一筆高解析度風場資料。<span class="pref">p.55</span></p><h3 class="sec"><span style="background:#3b5b9a"></span>研究結果分析</h3><p class="tx">在進行北臺灣地區即時天氣預報時，本研究將回波保守所估計之氣流運動場(VET)其空間解析度提高。原先涵蓋全臺灣區域時，總網格數為1000 pixel x 1000 pixel, 對應之氣流運動場VET的解析度為10公里。目前將範圍縮小至北臺灣區域下，總網格數為200 pixel x 200 pixel, 並提升VET解析度至約3公里，藉此期望能夠掌握北臺灣地區局部環流的特性。<span class="pref">p.56</span></p><p class="tx">下圖(a)為使用全臺雷達回波觀測網推估之氣流運動場，其解析度較低(10公里)，而圖(b) 為僅使用北臺灣雷達回波觀測所獲得之氣流運動場，解析度較高(3公里)。從氣流的大小可以明顯看出，當範圍侷限在北臺灣，且將氣流運動場的解析度增加時，較能掌握到天氣系統滯留在北臺灣的特性(即降水系統移速較小)。<span class="pref">p.56</span></p><figure class="fig"><img src="img/c9-vet.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.56</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">下圖為2020年5月18日之梅雨天氣系統個案在0210-0340 UTC所觀測到之雷達合成回波圖，其強回波(Z &gt; 45dBZ)滯留在臺灣北部約90分鐘左右，表示這一段時間內北臺灣有較強大的雨勢。<span class="pref">p.57</span></p><figure class="fig"><img src="img/c9-radar.jpg" alt="(a)0210 UTC; (b)0230 UTC; (c)0310 UTC; (d)0340 UTC" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">(a)0210 UTC; (b)0230 UTC; (c)0310 UTC; (d)0340 UTC</span><span class="meta">手冊 <span class="pref">p.57</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">下圖(a)與(b)分別為10公里與3公里解析度之氣流場外延1小時之雷達回波即時預報結果。從即時預報之結果可以明顯看出，低解析度之氣流場外延推估之降水系統(圖a)較實際回波移動速度快，沒有顯現天氣系統滯留北台灣的特性(如上頁圖a, b, and c)；而高解析度之氣流場所推估之回波位置，較接近實際觀測之滯留北臺灣的情況(圖b v.s. 上頁圖c)。<span class="pref">p.58</span></p><figure class="fig"><img src="img/c9-fcst.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.58</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">此外，除了使用MAPLE進行雷達回波外延，進一步嘗試結合WISSDOM所提供之環流場進行測試。<span class="pref">p.59</span></p><p class="tx">下頁圖為2020年8月11日0310 UTC測試結果，圖(a)為初始設定之MAPLE預報3小時後之結果，圖(b)為結合WISSDOM後預報3小時後之結果，從此兩張圖可以看出結合WISSDOM後，臺灣西南部地區的降水移動加快，並且北臺灣降水扭曲程度減緩、原先北部區域無降水的區域依然有降水訊號。<span class="pref">p.59</span></p><p class="tx">從圖(c) ~ (e)的運動場可以看出，圖(c)為初始MAPLE設定；圖(d)為結合WISSDOM後結果，由於圖(e)之WISSDOM風場整體較為快速，因此兩者進行合成後使得圖(d)的合成運動場在西南部較為快速，而北部區域水平空間上的速度差異減小，使得拉伸情況趨緩；並且與圖(f)實際觀測結果相比較之下，0610 UTC實際觀測結果顯示出北台灣有較強降水，南部地區則較無回波訊號；初步比照之下得知結合了WISSDOM之3小時預報結果比起原始MAPLE較為接近於實際觀測結果。<span class="pref">p.59</span></p><figure class="fig"><img src="img/c9-wiss.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.60</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">採用Spatial Correlation Coefficient (SCC)分數進行單一個案初步校驗，其預報結果(0-4小時)如下圖所示：<span class="pref">p.61</span></p><figure class="fig"><img src="img/c9-scc.jpg" alt="MAPLE初始設定(藍線)、WISSDOM之3公里高風場資料結合(紅線)、WISSDOM之6公里高風場資料結合(綠線)所計算之SCC得分。(a)為0310 UTC開始預報之結果；(b)為0300 ~ 0430 UTC之平均SCC結果。" loading="lazy" onclick="zoom(this)"><figcaption><span class="cap">MAPLE初始設定(藍線)、WISSDOM之3公里高風場資料結合(紅線)、WISSDOM之6公里高風場資料結合(綠線)所計算之SCC得分。(a)為0310 UTC開始預報之結果；(b)為0300 ~ 0430 UTC之平均SCC結果。</span><span class="meta">手冊 <span class="pref">p.61</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><p class="tx">在(1)式中，F表示預報結果，O表示觀測結果；在校驗結果上，SCC分數越高則表示預報效果越好；上頁圖(a)顯示出結合了WISSDOM之MAPLE預報效果在前期雖然無顯著成長，但是在約70分鐘之後期預報效果開始提升，並且不僅是此時間上有所增加，在一段時間之內之SCC效果亦也是在後期預報能力有所提升(上頁圖(b))，且又以採用6公里高的風場其預報效果成長較為顯著；從此得分情況可以看出能夠改善初始設定上在後期預報能力不佳之情況。<span class="pref">p.62</span></p><p class="tx">獲得前述回波移動預報後，亦可對於雷達回波外延即時預報結果換算為雨量預報結果，下圖為2020年8月11日自0310 UTC開始預報3小時後的雨量預報。<span class="pref">p.63</span></p><figure class="fig"><img src="img/c9-qpf.jpg" alt="手冊原圖" loading="lazy" onclick="zoom(this)"><figcaption><span class="meta">手冊 <span class="pref">p.63</span> <span class="hint"><i class="fas fa-magnifying-glass-plus"></i> 點圖可放大，開啟後可再按 ＋ 放大</span></span></figcaption></figure><h3 class="sec"><span style="background:#3b5b9a"></span>結論與建議</h3><ol class="ol" start="1"><li>目前成功將雷達回波外延之即時預報系統設置於北臺灣區域，並且增加氣流場的解析度。利用2020年5月18日梅雨鋒面降雨個案的初步評估，增加解析度，在天氣系統呈現滯留狀態時，能夠呈現局部地區的氣流運動場。利用此氣流場推估外延回波進行即時預報，與實際觀測比對時，亦呈現較佳的表現。</li><li>除了在解析度上進行調整之外，本研究亦對於運動場進行測試，結合了額外獲得之風場進行測試，其結果顯示出對於天氣系統在自然界中的移動除了需要考量到氣流運動場外，多加考慮實際風場對於即時外延有一定程度的幫助。</li><li>在銜接應用方面，目前階段已成功地將回波預報轉換為定量降水預報以提供水文相關以及災災相關直接的應用與參考。</li></ol><div class="olref"><span class="pref">p.64</span></div><p class="key" style="border-color:#3b5b9a"><i class="fas fa-flag" style="color:#3b5b9a"></i> 初步評估認為，對於運動場之調整有助於改善預報能力，現階段以SCC校驗得分來看，對於風場之調整對於預報效果有不錯的成長。未來期望利用不同的設定進行預報與校驗，了解此設定之即時預報系統在北臺灣地區統計上的表現為何。另外，預計未來加入不同的驗證方式(如定量降水校驗、Root Mean Square Error、Equitable Threat Score)等來進行定量上的評估分析。<span class="pref">p.64</span></p></div>
+    </article>
+    </div>
+    <div class="m-foot"><button id="prev" onclick="step(-1)"><i class="fas fa-chevron-left"></i> <span></span></button><button id="next" onclick="step(1)"><span></span> <i class="fas fa-chevron-right"></i></button></div>
+  </div>
+</div>
+<script>
+  var ORDER = [2, 3, 4, 5, 6, 7, 8, 9], TITLES = {2:"地方產業特性與災害潛勢分析",3:"露營地坡地潛勢",4:"觀光景點與空氣污染",5:"近海設施海嘯模擬",6:"空污與十大死因",7:"地震引起的房屋倒塌率",8:"茅圃部落崩塌風險",9:"北台灣即時預報應用"}, cur = null, lastFocus = null;
+  function openCh(ch, noHash) {
+    if (!TITLES[ch]) return;
+    if (cur === null) lastFocus = document.activeElement;
+    cur = ch;
+    document.querySelectorAll('.art').forEach(function (a) { a.hidden = (+a.dataset.ch !== ch); });
+    var art = document.querySelector('.art[data-ch="' + ch + '"]'); art.querySelector('.m-body').scrollTop = 0;
+    document.getElementById('md').setAttribute('aria-labelledby', 'mt' + ch);
+    var i = ORDER.indexOf(ch), p = document.getElementById('prev'), n = document.getElementById('next');
+    p.disabled = i === 0; n.disabled = i === ORDER.length - 1;
+    if (i > 0) p.querySelector('span').textContent = TITLES[ORDER[i - 1]];
+    if (i < ORDER.length - 1) n.querySelector('span').textContent = TITLES[ORDER[i + 1]];
+    document.getElementById('ov').classList.add('show'); document.body.classList.add('lock');
+    document.querySelector('.x').focus();
+    if (!noHash) try { history.replaceState(null, '', '#ch' + ch); } catch (e) {}
+  }
+  function closeCh() {
+    document.getElementById('ov').classList.remove('show'); document.body.classList.remove('lock'); cur = null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { var i = ORDER.indexOf(cur) + d; if (i >= 0 && i < ORDER.length) openCh(ORDER[i]); }
+  document.addEventListener('keydown', function (ev) {
+    if (window.lbxOpen && lbxOpen()) return;
+    if (ev.key === 'Escape' && cur !== null) closeCh();
+    if (cur !== null) { if (ev.key === 'ArrowRight') step(1); if (ev.key === 'ArrowLeft') step(-1); }
+  });
+  var m = location.hash.match(/^#ch(\d+)$/); if (m) openCh(+m[1], true);
+</script>
+
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="圖片檢視">
+  <div class="lbx-stage" id="lbx-stage"><img id="lbx-img" alt=""></div>
+  <div class="lbx-cap" id="lbx-cap"></div>
+  <div class="lbx-tip">滾輪或 ＋／－ 放大縮小，按住拖曳移動，按 Esc 關閉</div>
+  <div class="lbx-bar">
+    <button type="button" data-a="out" title="縮小" aria-label="縮小">－</button>
+    <span class="pct" id="lbx-pct">100%</span>
+    <button type="button" data-a="in" title="放大" aria-label="放大">＋</button>
+    <button type="button" data-a="fit" class="txt" title="符合視窗">符合視窗</button>
+    <button type="button" data-a="real" class="txt" title="原始大小">原始大小</button>
+  </div>
+  <button type="button" class="lbx-x" data-a="close" title="關閉" aria-label="關閉">✕</button>
+  <button type="button" class="lbx-nav lbx-prev" data-a="prev" title="上一張" aria-label="上一張">‹</button>
+  <button type="button" class="lbx-nav lbx-next" data-a="next" title="下一張" aria-label="下一張">›</button>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('lbx'), stage = document.getElementById('lbx-stage'), im = document.getElementById('lbx-img'),
+      pct = document.getElementById('lbx-pct'), capEl = document.getElementById('lbx-cap');
+  var s = 1, tx = 0, ty = 0, fit = 1, list = [], idx = 0, ptrs = {}, last = null, pinch = null, moved = 0;
+  function apply() { im.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')'; pct.textContent = Math.round(s * 100) + '%'; }
+  function W() { return stage.clientWidth; } function H() { return stage.clientHeight; }
+  function fitView() {
+    var nw = im.naturalWidth || 1, nh = im.naturalHeight || 1;
+    fit = Math.min((W() - 40) / nw, (H() - 40) / nh); if (!(fit > 0)) fit = 1;
+    s = fit; tx = (W() - nw * s) / 2; ty = (H() - nh * s) / 2; apply();
+  }
+  function zoomAt(f, cx, cy) {
+    var ns = Math.min(Math.max(s * f, fit * 0.5, 0.05), Math.max(fit * 10, 4));
+    if (cx === undefined) { cx = W() / 2; cy = H() / 2; }
+    tx = cx - (cx - tx) * ns / s; ty = cy - (cy - ty) * ns / s; s = ns; apply();
+  }
+  function real() { var cx = W() / 2, cy = H() / 2; zoomAt(1 / s, cx, cy); }
+  function capOf(img) {
+    var fig = img.closest('figure'), c = fig && fig.querySelector('.cap'), sub = img.closest('.part') && img.closest('.part').querySelector('.sub');
+    return (c ? c.textContent : (img.alt || '')) + (sub && sub.textContent ? '　' + sub.textContent : '');
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length; var src = list[idx];
+    capEl.textContent = capOf(src) + (list.length > 1 ? '（' + (idx + 1) + '/' + list.length + '）' : '');
+    im.onload = fitView; im.src = src.currentSrc || src.src; if (im.complete && im.naturalWidth) fitView();
+    box.querySelector('.lbx-prev').style.display = box.querySelector('.lbx-next').style.display = list.length > 1 ? '' : 'none';
+  }
+  window.zoom = function (img) {
+    var fig = img.closest('figure');
+    list = fig ? Array.prototype.slice.call(fig.querySelectorAll('img')) : [img];
+    if (list.indexOf(img) < 0) list = [img];
+    box.classList.add('show'); document.documentElement.style.overflow = 'hidden';
+    show(list.indexOf(img));
+  };
+  window.lbxOpen = function () { return box.classList.contains('show'); };
+  function close() { box.classList.remove('show'); document.documentElement.style.overflow = ''; im.removeAttribute('src'); }
+  box.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return; ev.stopPropagation();
+    var a = b.dataset.a;
+    if (a === 'in') zoomAt(1.4); else if (a === 'out') zoomAt(1 / 1.4); else if (a === 'fit') fitView(); else if (a === 'real') real();
+    else if (a === 'close') close(); else if (a === 'prev') show(idx - 1); else if (a === 'next') show(idx + 1);
+  });
+  stage.addEventListener('wheel', function (ev) {
+    ev.preventDefault(); var r = stage.getBoundingClientRect();
+    zoomAt(ev.deltaY < 0 ? 1.2 : 1 / 1.2, ev.clientX - r.left, ev.clientY - r.top);
+  }, { passive: false });
+  stage.addEventListener('pointerdown', function (ev) {
+    stage.setPointerCapture(ev.pointerId); ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var k = Object.keys(ptrs); moved = 0;
+    if (k.length === 1) last = { x: ev.clientX, y: ev.clientY };
+    if (k.length === 2) { var p = ptrs[k[0]], q = ptrs[k[1]]; pinch = Math.hypot(p.x - q.x, p.y - q.y); }
+    stage.classList.add('drag');
+  });
+  stage.addEventListener('pointermove', function (ev) {
+    if (!ptrs[ev.pointerId]) return; ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var k = Object.keys(ptrs), r = stage.getBoundingClientRect();
+    if (k.length === 2 && pinch) {
+      var p = ptrs[k[0]], q = ptrs[k[1]], d = Math.hypot(p.x - q.x, p.y - q.y);
+      zoomAt(d / pinch, (p.x + q.x) / 2 - r.left, (p.y + q.y) / 2 - r.top); pinch = d; moved += 10;
+    } else if (last) {
+      var dx = ev.clientX - last.x, dy = ev.clientY - last.y; tx += dx; ty += dy; moved += Math.abs(dx) + Math.abs(dy);
+      last = { x: ev.clientX, y: ev.clientY }; apply();
+    }
+  });
+  function up(ev) {
+    var wasBg = ev.target === stage; delete ptrs[ev.pointerId];
+    var k = Object.keys(ptrs);
+    if (k.length < 2) pinch = null;
+    if (k.length === 1) last = { x: ptrs[k[0]].x, y: ptrs[k[0]].y }; else last = null;
+    if (!k.length) { stage.classList.remove('drag'); if (wasBg && moved < 5 && ev.type === 'pointerup') close(); }
+  }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  im.addEventListener('dblclick', function (ev) {
+    var r = stage.getBoundingClientRect();
+    if (s > fit * 1.5) fitView(); else zoomAt(2.5, ev.clientX - r.left, ev.clientY - r.top);
+  });
+  im.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
+  document.addEventListener('keydown', function (ev) {
+    if (!box.classList.contains('show')) return;
+    var k = ev.key, done = true;
+    if (k === 'Escape') close(); else if (k === '+' || k === '=') zoomAt(1.4); else if (k === '-' || k === '_') zoomAt(1 / 1.4);
+    else if (k === '0') fitView(); else if (k === 'ArrowRight' && list.length > 1) show(idx + 1); else if (k === 'ArrowLeft' && list.length > 1) show(idx - 1);
+    else done = false;
+    if (done) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+  }, true);
+  window.addEventListener('resize', function () { if (box.classList.contains('show')) fitView(); });
+})();
+</script>
+</body>
+</html>

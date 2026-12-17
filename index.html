@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新竹縣氣候變遷科研成果</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 版面比照桃園市科研成果頁；配色沿用新竹原頁的海軍藍 */
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+            background-color: #f0f4f8;
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #1a2a3a;
+        }
+        .container { max-width: 1200px; margin: auto; }
+
+        h1 { color: #003566; text-align: center; font-size: 2.2rem; margin-bottom: 10px; font-weight: bold; }
+        .header-underline { width: 80px; height: 4px; background: #00a0e9; margin: 0 auto 40px; border-radius: 2px; }
+
+        /* 卡片網格：自動適應螢幕寬度 */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+
+        .paper-card {
+            background: #ffffff; border-radius: 16px; border: 1px solid #d6e2ee; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 53, 102, 0.08); transition: all 0.3s ease; cursor: pointer;
+            display: flex; flex-direction: column; text-decoration: none; color: inherit;
+        }
+        .paper-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0, 53, 102, 0.15); border-color: #00a0e9; }
+
+        .academic-icon-box {
+            width: 100%; height: 120px; background: linear-gradient(135deg, #f5f9fc 0%, #e3eef7 100%);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .icon-stack { position: relative; display: flex; align-items: center; justify-content: center; }
+        .icon-main { font-size: 3.6rem; color: #9fbcd6; }
+        .icon-badge { position: absolute; bottom: -5px; right: -12px; font-size: 1.6rem; color: #003566; background: white; border-radius: 50%; padding: 3px; }
+
+        .paper-info { padding: 22px 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .paper-year {
+            display: inline-block; background: #e3eef7; color: #003566; padding: 2px 12px; border-radius: 12px;
+            font-size: 0.85rem; font-weight: bold; margin-bottom: 12px; width: fit-content;
+        }
+        .paper-title { font-size: 1.12rem; color: #003566; font-weight: bold; margin: 0 0 12px 0; line-height: 1.6; text-align: justify; }
+        .paper-summary { font-size: 0.9rem; color: #455a64; margin: 0 0 16px 0; line-height: 1.7; text-align: left; }
+        .paper-journal {
+            font-size: 0.88rem; color: #616161; padding-top: 14px; border-top: 1px dashed #c9d8e6;
+            margin-top: auto; display: flex; align-items: flex-start; line-height: 1.4;
+        }
+        .paper-journal i { margin-right: 8px; color: #00a0e9; margin-top: 3px; }
+
+        .card-footer {
+            background: #f5f9fc; padding: 12px; text-align: center; font-size: 0.9rem;
+            color: #003566; font-weight: bold; border-top: 1px solid #e3eef7;
+        }
+
+        @media (max-width: 600px) { .card-grid { grid-template-columns: 1fr; } h1 { font-size: 1.6rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>新竹縣氣候變遷科研成果</h1>
+        <div class="header-underline"></div>
+
+        <div class="card-grid">
+            <a href="papers/hsinchu-rain-2026.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-water icon-main"></i>
+                        <i class="fas fa-house-user icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2026年</div>
+                    <h2 class="paper-title">氣候變遷強降雨下新竹縣避難弱勢居民之淹水與坡地災害風險評估</h2>
+                    <p class="paper-summary">以村（里）為單元評估升溫 2°C 情境下避難弱勢居民的淹水與坡地風險：淹水高風險集中於竹北、竹東、關西與橫山，坡地則除尖石、五峰外也分布於周邊丘陵鄉鎮，並提出分期調適方向。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        「2026臺灣災害管理研討會」暨「115年國家科學及技術委員會自然科學及永續研究發展處防災科技學門計畫成果發表會」
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="papers/hsinchu-heat-2025.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-temperature-high icon-main"></i>
+                        <i class="fas fa-users icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2025年</div>
+                    <h2 class="paper-title">初探暖化趨勢下新竹縣極端高溫對脆弱人口健康之衝擊與氣候變遷調適策略</h2>
+                    <p class="paper-summary">以危害度、暴露度與脆弱度評估增溫情境下的高溫風險，主要熱區為竹東鎮、竹北市、湖口鄉及關西鎮，並針對高齡、身障、醫療資源等脆弱面向提出調適建議。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        「2025年臺灣災害管理研討會」暨「114年國科會部自然科學及永續研究發展處防災科技學門計畫成果發表會」
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="papers/hsinchu-smangus-2025.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-mountain icon-main"></i>
+                        <i class="fas fa-route icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2025年</div>
+                    <h2 class="paper-title">氣候變遷下新竹縣易成孤島山區聚落之坡地災害風險評估－以司馬庫斯部落為例</h2>
+                    <p class="paper-summary">結合不安定指數法與 TCCIP 未來降雨推估，評估司馬庫斯產業道路的坡地災害潛勢，找出地層、坡向與年最大日降雨等關鍵因子，並標出未來應優先防災調適的高潛感路段。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        中國土木水利工程學刊第三十七卷第七期
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="papers/hsinchu-agri-2024.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-seedling icon-main"></i>
+                        <i class="fas fa-cloud-rain icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2024年</div>
+                    <h2 class="paper-title">初探極端災害下新竹縣農業用地之災害風險減輕與氣候變遷調適策略</h2>
+                    <p class="paper-summary">運用 TCCIP 氣候變遷災害風險圖資與農糧作物坵塊資料，評估新竹縣農業用地在未來氣候情境下的水災、坡災、乾旱及高溫風險，並初步研擬防災與調適對策。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        「2024年臺灣災害管理研討會」暨「113年國科會部自然科學及永續研究發展處防災科技學門計畫成果發表會」
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="papers/hsinchu-resilience-2023.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-city icon-main"></i>
+                        <i class="fas fa-shield-alt icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2023年</div>
+                    <h2 class="paper-title">初探新竹縣韌性調適策略－以「建構韌性城市」操作方法為例</h2>
+                    <p class="paper-summary">結合氣候變遷調適（CCA）與災害風險減輕（DRR），應用行政院專諮會「極端災害下之韌性城市」操作方法，檢視新竹縣在極端災害下的脆弱性，初探城鄉的韌性調適策略。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        「2023年臺灣災害管理研討會」暨「112年國科會部自然科學及永續研究發展處防災科技學門計畫成果發表會」
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+            <a href="handbook/index.html" class="paper-card">
+                <div class="academic-icon-box">
+                    <div class="icon-stack">
+                        <i class="fas fa-book-open icon-main"></i>
+                        <i class="fas fa-map-marker-alt icon-badge"></i>
+                    </div>
+                </div>
+                <div class="paper-info">
+                    <div class="paper-year">2020年</div>
+                    <h2 class="paper-title">新竹縣在地化災防科研使用手冊</h2>
+                    <p class="paper-summary">彙整 106–108 年與國家災害防救科技中心合作的 8 項在地化科研，涵蓋產業災害潛勢、露營地坡地潛勢、觀光景點空污、近海設施海嘯模擬、空污與十大死因、地震房屋倒塌率、茅圃部落崩塌風險與北台灣即時預報。</p>
+                    <div class="paper-journal">
+                        <i class="fas fa-file-alt"></i>
+                        科技部中央與地方防救災情資整合管理研究計畫（新竹縣）
+                    </div>
+                </div>
+                <div class="card-footer">查看成果重點 <i class="fas fa-arrow-right"></i></div>
+            </a>
+
+        </div>
+    </div>
+</body>
+</html>
